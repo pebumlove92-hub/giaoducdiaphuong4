@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Địa Phương Lớp 4: Thành phố Hồ Chí Minh</title>
+    <!-- Tải Tailwind CSS để có giao diện thân thiện, responsive -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Thiết lập font dễ đọc cho học sinh lớp 4 (dùng font hệ thống) */
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+            background-color: #f0f9ff; /* Màu nền xanh da trời nhạt, tươi sáng */
+        }
+        /* Tăng kích thước chữ cơ bản lên một chút cho dễ đọc */
+        .text-base, p, li {
+            font-size: 1.05rem; /* Hơi lớn hơn font mặc định */
+        }
+        /* Style cho khối nội dung chính để hiển thị đẹp hơn */
+        .content-card {
+            min-height: 400px; /* Tăng chiều cao tối thiểu cho nội dung */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        /* Style cho các nút chủ đề */
+        .topic-button {
+            transition: all 0.2s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+        .topic-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        /* Màu cam đậm khi đang chọn */
+        .topic-button.active {
+            background-color: #f97316 !important; 
+            color: white !important;
+            border-bottom-width: 4px;
+            border-color: #ea580c; 
+        }
+        /* Style cho ảnh minh họa Placeholder */
+        .placeholder-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem; 
+            opacity: 0.95;
+            box-shadow: 0 2px 8px 0 rgba(0,0,0,0.1);
+            border: 2px solid #e5e7eb; /* Viền mỏng cho ảnh */
+        }
+        /* Tiêu đề cấp 3 trong nội dung */
+        h3.content-h3 {
+            font-size: 1.5rem; /* 24px */
+            font-weight: 700;
+            color: #1d4ed8; /* blue-700 */
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        /* Tiêu đề cấp 4 trong nội dung */
+        h4.content-h4 {
+            font-size: 1.125rem; /* 18px */
+            font-weight: 600;
+            color: #c026d3; /* purple-600 */
+            margin-top: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+        /* CSS cho video responsive */
+        .video-responsive {
+            position: relative;
+            padding-bottom: 56.25%; /* Tỷ lệ 16:9 */
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #000;
+            border-radius: 0.75rem; /* rounded-xl */
+            margin-top: 1.5rem;
+        }
+        .video-responsive iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Style cho phần Quiz */
+        .quiz-container {
+            border-top: 3px dashed #fdba74; /* orange-300 */
+            padding-top: 1.5rem;
+            margin-top: 2rem;
+            background-color: #fff7ed; /* orange-50 */
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+        }
+        .quiz-question {
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: #9a3412; /* amber-800 */
+            border-bottom: 1px dotted #fdbb74;
+            padding-bottom: 0.5rem;
+        }
+        .quiz-option {
+            padding: 0.4rem 0.75rem;
+            margin: 0.25rem 0;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: flex;
+            align-items: center;
+        }
+        .quiz-option:hover {
+            background-color: #fde68a; /* amber-200 */
+        }
+        /* Style cho kết quả */
+        .feedback-correct {
+            background-color: #d1fae5; /* green-100 */
+            border: 2px solid #34d399; /* green-400 */
+        }
+        .feedback-incorrect {
+            background-color: #fee2e2; /* red-100 */
+            border: 2px solid #f87171; /* red-400 */
+        }
+        .feedback-correct input[type="radio"]:checked,
+        .feedback-incorrect input[type="radio"]:checked {
+            accent-color: currentColor; /* Dùng màu của border */
+        }
+
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div id="app" class="max-w-6xl mx-auto bg-white rounded-xl shadow-2xl p-4 sm:p-8">
+
+        <!-- Tiêu đề lớn thân thiện -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-blue-700">
+                THÀNH PHỐ EM - THÀNH PHỐ HỒ CHÍ MINH
+            </h1>
+            <p class="text-lg text-gray-600 mt-2 italic">Chương trình Giáo dục địa phương lớp 4</p>
+        </header>
+        
+        <!-- Lời mở đầu -->
+        <div class="mb-8 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-400">
+            <h2 class="text-xl font-bold text-blue-700 mb-2">Lời mở đầu:</h2>
+            <p class="text-gray-700 text-base mb-3">
+                Thành phố Hồ Chí Minh – là nơi hội tụ của thiên nhiên đa dạng, tài nguyên phong phú và con người năng động. Với thế mạnh về nông nghiệp, công nghiệp và dịch vụ, đây là một trung tâm kinh tế – văn hóa lớn nhất cả nước, góp phần quan trọng vào sự phát triển chung của Việt Nam.
+                Lịch sử và văn hoá truyền thống của Thành phố Hồ Chí Minh là sự kết tinh của nhiều thế hệ, nhiều vùng đất, từ đồng bằng, đô thị đến miền biển, hải đảo. Hiểu và trân trọng truyền thống chính là cách mỗi học sinh chúng ta góp phần giữ gìn, phát huy và làm cho thành phố ngày càng giàu đẹp, văn minh và nghĩa tình.
+            </p>
+            <!-- THÔNG TIN TÁC GIẢ VÀ NGUỒN TÀI LIỆU -->
+            <div class="text-sm text-gray-600 italic mt-2 mb-4 p-2 rounded-lg border border-blue-200 bg-blue-100/50">
+                <p class="font-semibold text-blue-700">Tác giả: TÔN NỮ NGỌC CHÂU</p>
+                <p>Nguồn tài liệu: Tài liệu GDĐP TP.HCM, Bình Dương, Bà Rịa - Vũng Tàu</p>
+                <p>Hình ảnh: Google, Wikipedia, ChatGPT</p>
+            </div>
+            <!-- VIDEO YOUTUBE (RESPONSIVE 16:9) -->
+            <div class="video-responsive mt-6">
+                <!-- ĐÃ CHỈNH SỬA: Thêm tham số rel=0 và modestbranding=1 để tối ưu hóa trình phát trong môi trường nhúng, tránh lỗi cấu hình -->
+                <iframe 
+                    width="100%" 
+                    height="100%" 
+                    src="https://www.youtube.com/embed/IrT2foojEaU?rel=0&showinfo=0&modestbranding=1" 
+                    title="YouTube video player (Giáo dục địa phương)" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    referrerpolicy="strict-origin-when-cross-origin" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+            <!-- KẾT THÚC VIDEO YOUTUBE -->
+        </div>
+
+
+        <!-- Container chính: Thanh điều hướng & Nội dung -->
+        <div class="flex flex-col lg:flex-row gap-6">
+
+            <!-- Thanh điều hướng Chủ đề (Bên trái hoặc trên cùng) -->
+            <nav class="lg:w-1/3 p-4 bg-yellow-100 rounded-lg shadow-inner">
+                <h2 class="text-xl font-bold text-yellow-800 mb-4 border-b pb-2 border-yellow-300">
+                    📖 Các Chủ Đề Chính
+                </h2>
+                <!-- Trên điện thoại, các nút sẽ xếp ngang; trên máy tính sẽ xếp dọc -->
+                <div id="topic-list" class="flex flex-wrap lg:flex-col gap-3">
+                    <!-- Các nút chủ đề sẽ được thêm bằng JavaScript -->
+                </div>
+            </nav>
+
+            <!-- Khối hiển thị Nội dung (Bên phải hoặc dưới cùng) -->
+            <main class="lg:w-2/3">
+                <div class="content-card bg-white p-6 rounded-lg border-4 border-blue-400">
+                    <h2 id="content-title" class="text-2xl sm:text-3xl font-bold text-gray-800 mb-4 border-b-2 pb-2 border-gray-200">
+                        Chào mừng các em!
+                    </h2>
+                    <div id="content-body" class="text-gray-700 leading-relaxed text-base sm:text-lg">
+                        <p class="mb-4">
+                            Chào mừng các em đến với trang khám phá Thành phố Hồ Chí Minh!
+                        </p>
+                        <p class="mb-4">
+                            Các em hãy nhấp vào một chủ đề ở cột bên trái để bắt đầu bài học thú vị về thành phố của chúng ta nhé!
+                        </p>
+                        <!-- HÌNH ẢNH MỚI ĐÃ ĐƯỢC THAY THẾ -->
+                        <img src="https://i.ibb.co/QjmFDz8Y/0d94081f-3d74-4288-a090-38e5894a29de.png" 
+                             alt="Hình ảnh minh họa Khám phá TP.HCM" 
+                             class="placeholder-img mx-auto w-full lg:w-4/5" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x350/1d4ed8/ffffff?text=Cung+nhau+kham+pha+TP.HCM';">
+                        <!-- CẬP NHẬT TEXT CHÀO MỪNG -->
+                        <p class="text-center mt-6 text-2xl text-blue-600 font-extrabold">
+                            Cùng nhau khám phá!
+                        </p>
+                        
+                    </div>
+                </div>
+            </main>
+
+        </div>
+
+    </div>
+
+    <script>
+        // Dữ liệu nội dung và Quiz
+        const contentData = {
+            'ThienNhienVaConNguoi': {
+                title: '🏞️ Chủ đề 1: Thiên nhiên và con người',
+                body: `
+                    <h3 class="content-h3">Vị trí địa lí và đặc điểm tự nhiên</h3>
+                    <h4 class="content-h4">📍 Vị trí địa lí</h4>
+                    <p class="mb-3">Thành phố Hồ Chí Minh mới, được hợp nhất từ TP. Hồ Chí Minh, Bình Dương và Bà Rịa – Vũng Tàu. Nằm ở vùng Đông Nam Bộ, trong <strong>Vùng kinh tế trọng điểm phía Nam</strong>.</p>
+                    <p class="mb-3 font-semibold text-blue-600">Thành phố giáp với những tỉnh nào?</p>
+                    <ul class="list-disc list-inside ml-4 space-y-1">
+                        <li>Phía bắc: <strong>tỉnh Đồng Nai mới</strong> (Đồng Nai + Bình Phước).</li>
+                        <li>Phía đông: <strong>tỉnh Lâm Đồng mới</strong> (Lâm Đồng + Đắk Nông + Bình Thuận).</li>
+                        <li>Phía tây: <strong>tỉnh Tây Ninh mới</strong> (Tây Ninh + Long An).</li>
+                        <li>Phía nam: <strong>tỉnh Đồng Tháp</strong> và <strong>Biển Đông</strong>, với bờ biển dài hơn 300 km và đảo Côn Đảo.</li>
+                    </ul>
+                    <p class="mt-3 italic text-blue-500">👉 Vị trí này giúp Thành phố Hồ Chí Minh trở thành cửa ngõ ra biển của Nam Bộ, thuận lợi kết nối với miền Trung, miền Tây và quốc tế.</p>
+                    <img src="https://i.ibb.co/rf5bNrBR/8cc4554361254be981e5d27c11d69e5a.webp" 
+                         alt="Hình ảnh minh họa Bản đồ Vị trí TP.HCM" 
+                         class="placeholder-img mx-auto w-full lg:w-4/5" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x300/16a34a/ffffff?text=Ban+Do+Hanh+Chinh+TP.HCM+va+Cac+Tinh+Lan+Can';">
+                    
+                    <h4 class="content-h4">⛰️ Địa hình</h4>
+                    <p class="mb-3">Chủ yếu <strong>bằng phẳng</strong>, thấp dần từ bắc xuống nam. Xen kẽ một số núi thấp như: núi Cậu, núi Châu Thới, núi Dinh, núi Minh Đạm, cùng hệ thống núi ở Côn Đảo. Ven biển có nhiều bãi tắm đẹp: Vũng Tàu, Long Hải, Hồ Tràm…</p>
+                    
+                    <h4 class="content-h4">☀️ Khí hậu</h4>
+                    <p class="mb-3">Khí hậu <strong>nhiệt đới gió mùa, nóng ẩm quanh năm</strong>, có 2 mùa rõ rệt:</p>
+                    <ul class="list-disc list-inside ml-4 space-y-1">
+                        <li>Mùa mưa: <strong>từ tháng 5 đến tháng 11.</strong></li>
+                        <li>Mùa khô: <strong>từ tháng 12 đến tháng 4 năm sau.</strong></li>
+                        <li>Nhiệt độ trung bình: <strong>26–28${'\\degree'}C.</strong></li>
+                    </ul>
+
+                    <h4 class="content-h4">🌊 Sông hồ</h4>
+                    <p class="mb-3">Hệ thống sông ngòi: sông Đồng Nai, sông Sài Gòn, sông Bé, sông Thị Vải, sông Dinh, sông Ray. Cùng các hồ chứa lớn như: <strong>hồ Dầu Tiếng, hồ Núi Nhum.</strong></p>
+                    <p class="mb-3 italic">Vai trò: cung cấp nước, nuôi trồng thủy sản, giao thông và du lịch sinh thái.</p>
+
+                    <h4 class="content-h4">🌲 Rừng và Sinh vật</h4>
+                    <p class="mb-3">Hiện nay, rừng nguyên sinh chỉ còn một số ít diện tích đang được bảo vệ như: <strong>rừng Núi Cậu, rừng Kiến An</strong>. Thành phố Hồ Chí Minh có <strong>rừng ngập mặn Cần Giờ</strong> (Khu dự trữ sinh quyển thế giới UNESCO) và <strong>vườn quốc gia Côn Đảo.</strong></p>
+                    <img src="https://i.ibb.co/99rtMBHM/rung-ngap-man-Can-Gio.jpg" 
+                         alt="Hình ảnh minh họa Rừng ngập mặn Cần Giờ" 
+                         class="placeholder-img mx-auto w-full lg:w-4/5" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x250/059669/ffffff?text=Rung+Can+Gio+hoac+Vuon+Quoc+gia+Con+Dao';">
+                    
+                    <h4 class="content-h4">💰 Khoáng sản</h4>
+                    <p class="mb-3">Ngoài khơi: <strong>dầu mỏ, khí tự nhiên</strong> (nguồn năng lượng chiến lược). Trên đất liền: đất sét, cao lanh, cát, đá (nguyên liệu công nghiệp). Đất đỏ và đất phù sa màu mỡ (thích hợp trồng cây công nghiệp, cây ăn trái).</p>
+                    
+                    <h3 class="content-h3">Các hoạt động kinh tế chính</h3>
+                    <h4 class="content-h4">🏭 Công nghiệp</h4>
+                    <p class="mb-3">Là một <strong>trung tâm công nghiệp lớn nhất cả nước</strong>, tập trung hàng chục khu công nghiệp và khu công nghệ cao. Các ngành tiêu biểu: chế biến gỗ, gốm sứ, dệt may, điện tử, dầu khí, đóng tàu.</p>
+                    
+                    <h4 class="content-h4">🌾 Nông nghiệp</h4>
+                    <p class="mb-3">Nền nông nghiệp phong phú và đa dạng: trái cây đặc sản (<strong>măng cụt, bưởi</strong>), rau an toàn, hoa kiểng, chăn nuôi, nuôi trồng và khai thác hải sản (ở vùng ven biển).</p>
+
+                    <h4 class="content-h4">🏙️ Dịch vụ</h4>
+                    <p class="mb-3">Dịch vụ <strong>phát triển đa dạng và năng động</strong>: Thương mại, tài chính, giáo dục, y tế, du lịch biển đảo (Vũng Tàu, Côn Đảo), Cảng biển Cái Mép – Thị Vải (cảng trung chuyển quốc tế).
+                    </p>
+                    <img src="https://i.ibb.co/HfdhSQXw/metro.jpg" 
+                         alt="Hình ảnh minh họa Tuyến Metro" 
+                         class="placeholder-img mx-auto w-full lg:w-4/5" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x250/f97316/ffffff?text=Cang+Bien+Cai+Mep-Thi+Vai';">
+                `,
+                quiz: {
+                    title: "Bài tập nhanh Chủ đề 1",
+                    questions: [
+                        {
+                            q: "Tỉnh nào sau đây không giáp với Thành phố Hồ Chí Minh mới (đã hợp nhất)?",
+                            options: ["Đồng Nai mới", "Tây Ninh mới", "Đồng Tháp", "Lâm Đồng mới"],
+                            answer: "Đồng Tháp"
+                        },
+                        {
+                            q: "Rừng ngập mặn Cần Giờ được UNESCO công nhận là gì?",
+                            options: ["Khu bảo tồn động vật hoang dã", "Khu dự trữ sinh quyển thế giới", "Di tích lịch sử cấp quốc gia", "Vườn quốc gia"],
+                            answer: "Khu dự trữ sinh quyển thế giới"
+                        },
+                        {
+                            q: "Thành phố Hồ Chí Minh có khí hậu nhiệt đới gió mùa với mấy mùa rõ rệt?",
+                            options: ["1 mùa", "2 mùa", "3 mùa", "4 mùa"],
+                            answer: "2 mùa"
+                        }
+                    ]
+                }
+            },
+            'DiTichLichSuVanHoa': {
+                title: '🏛️ Chủ đề 2: Di tích lịch sử – văn hoá',
+                body: `
+                    <h3 class="content-h3">Khái niệm và xếp hạng di tích lịch sử – văn hoá</h3>
+                    <p class="mb-3"><strong>Di tích lịch sử – văn hoá</strong> là công trình xây dựng, địa điểm và các di vật, cổ vật, bảo vật quốc gia thuộc công trình, địa điểm đó có giá trị lịch sử, văn hoá, khoa học. (Theo Khoản 3, Điều 4 Luật Di sản văn hoá)</p>
+                    <p class="mb-3">Di tích được xếp hạng thành: <strong>Di tích cấp tỉnh</strong>, <strong>Di tích cấp quốc gia</strong> và <strong>Di tích quốc gia đặc biệt</strong>. (Theo Điều 29 Luật Di sản văn hoá)</p>
+
+                    <h3 class="content-h3">Một số di tích thời kì tiền sử, sơ sử và văn hoá Óc Eo</h3>
+                    <h4 class="content-h4">⛏️ Di tích khảo cổ học Bưng Thơm và Bưng Bạc</h4>
+                    <p class="mb-3"><strong>Bưng Thơm:</strong> Niên đại khoảng <strong>thế kỉ IV đến thế kỉ V trước Công nguyên</strong>. Đã khai quật gần 17 000 hiện vật (gốm, đồng, đá, gỗ…)</p>
+                    <p class="mb-3"><strong>Bưng Bạc:</strong> Niên đại khoảng <strong>2 400 – 2 500 năm trước</strong>, chứa đựng nhiều dấu vết đặc trưng của <strong>văn hoá Óc Eo</strong>.</p>
+                    <img src="https://i.ibb.co/jP87gKgF/di-chi-bung-th-m.jpg" 
+                         alt="Hình ảnh minh họa Di tích khảo cổ Bưng Thơm" 
+                         class="placeholder-img mx-auto w-full lg:w-3/5" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x280/be123c/ffffff?text=Di+Tich+Mo+Chum+Giong+Ca+Vo';">
+
+                    <h4 class="content-h4">⚱️ Di tích khảo cổ học Giồng Cá Vồ</h4>
+                    <p class="mb-3">Địa điểm: <strong>huyện Cần Giờ</strong>, niên đại cách đây <strong>2 000 – 2 500 năm</strong>.</p>
+                    <p class="mb-3">Đặc điểm: Còn được gọi là “di tích mộ chum”, nơi tìm thấy hơn <strong>300 mộ chum</strong> và các vật dụng sinh hoạt. Được công nhận là <strong>Di tích khảo cổ quốc gia</strong> (năm 2000).</p>
+                    <img src="https://i.ibb.co/dwYtpM85/6-00000005.jpg" 
+                         alt="Hình ảnh minh họa Di tích khảo cổ Giồng Cá Vồ (mộ chum)" 
+                         class="placeholder-img mx-auto w-full lg:w-3/5" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x280/be123c/ffffff?text=Di+Tich+Mo+Chum+Giong+Ca+Vo';">
+                    
+                    <h3 class="content-h3">Một số di tích thời kì khai phá vùng đất phương Nam</h3>
+                    <h4 class="content-h4">⛩️ Miếu Nổi Phù Châu</h4>
+                    <p class="mb-3">Ngôi miếu cổ nằm trên <strong>sông Vàm Thuật</strong> (Quận Gò Vấp). Được công nhận là <strong>Di tích kiến trúc nghệ thuật cấp Thành phố</strong> (năm 2014).</p>
+                    
+                    <h4 class="content-h4">🏠 Nhà cổ Trần Công Vàng</h4>
+                    <p class="mb-3">Nằm ở thành phố Thủ Dầu Một (trước thuộc Bình Dương). Xây dựng từ <strong>năm 1892</strong>. Được xếp hạng <strong>Di tích lịch sử – văn hoá quốc gia</strong> (năm 1993).</p>
+
+                    <h3 class="content-h3">Một số di tích thời kì kháng chiến chống Pháp</h3>
+                    <h4 class="content-h4">🚢 Nhà lưu niệm Chủ tịch Hồ Chí Minh</h4>
+                    <p class="mb-3">Địa chỉ: Số 5 đường Châu Văn Liêm, Quận 5. Đây là nơi thanh niên <strong>Nguyễn Tất Thành đã ở trước khi ra đi tìm đường cứu nước ngày 5 – 6 – 1911</strong>.</p>
+                    
+                    <h4 class="content-h4">🏕️ Di tích lịch sử chiến khu Đ</h4>
+                    <p class="mb-3">Ra đời tháng 2/1946 tại vùng Tân Uyên. Là <strong>căn cứ địa cách mạng</strong> quan trọng trong hai cuộc kháng chiến. Được xếp hạng <strong>di tích lịch sử quốc gia</strong> (năm 2010).</p>
+                    
+                    <h4 class="content-h4">🏛️ Bạch Dinh</h4>
+                    <p class="mb-3">Xây dựng tại <strong>thành phố Vũng Tàu</strong>, theo kiến trúc Pháp. Từng là pháo đài Phước Thắng của triều đình nhà Nguyễn. Được công nhận <strong>di tích lịch sử – văn hoá cấp quốc gia</strong> (năm 1992).</p>
+                    <img src="https://i.ibb.co/W4jcJHc6/White-Palace-Vung-Tau-from-Flycam.jpg" 
+                         alt="Hình ảnh minh họa Bạch Dinh Vũng Tàu" 
+                         class="placeholder-img mx-auto w-full lg:w-4/5" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x250/374151/ffffff?text=Di+Tich+Bach+Dinh+Vung+Tau';">
+                `,
+                quiz: {
+                    title: "Bài tập nhanh Chủ đề 2",
+                    questions: [
+                        {
+                            q: "Di tích khảo cổ học Giồng Cá Vồ nằm ở khu vực nào của Thành phố Hồ Chí Minh?",
+                            options: ["Quận 5", "Huyện Củ Chi", "Huyện Cần Giờ", "Quận Gò Vấp"],
+                            answer: "Huyện Cần Giờ"
+                        },
+                        {
+                            q: "Ngôi miếu cổ Miếu Nổi Phù Châu nổi tiếng nằm trên sông nào?",
+                            options: ["Sông Sài Gòn", "Sông Vàm Thuật", "Sông Đồng Nai", "Sông Thị Vải"],
+                            answer: "Sông Vàm Thuật"
+                        },
+                        {
+                            q: "Di tích kiến trúc Pháp nổi tiếng Bạch Dinh nằm ở đâu?",
+                            options: ["Thành phố Bà Rịa", "Thành phố Vũng Tàu", "Thủ Dầu Một", "TP. Hồ Chí Minh"],
+                            answer: "Thành phố Vũng Tàu"
+                        }
+                    ]
+                }
+            },
+            'LeHoiTieuBieu': {
+                title: '🎉 Chủ đề 3: Một số lễ hội tiêu biểu',
+                body: `
+                    <h3 class="content-h3">Các Lễ hội truyền thống và tiêu biểu</h3>
+                    <p class="mb-3">Các lễ hội không chỉ mang giá trị tâm linh, gắn kết cộng đồng mà còn góp phần quảng bá hình ảnh thành phố.</p>
+
+                    <h4 class="content-h4">🌸 Lễ hội Đường hoa Nguyễn Huệ</h4>
+                    <ul class="list-disc list-inside ml-4 space-y-1 mb-4">
+                        <li><strong>Thời gian:</strong> Hằng năm vào dịp <strong>Tết Nguyên đán</strong>.</li>
+                        <li><strong>Hoạt động:</strong> Trang trí rực rỡ bằng hàng ngàn chậu hoa, tiểu cảnh, linh vật.</li>
+                        <li><strong>Ý nghĩa:</strong> Điểm hẹn du xuân nổi tiếng, cầu mong an lành, thịnh vượng.</li>
+                    </ul>
+                    <img src="https://i.ibb.co/0R9g5Z8b/duong-hoa-2023.jpg" 
+                         alt="Hình ảnh minh họa Lễ hội Đường hoa Nguyễn Huệ" 
+                         class="placeholder-img mx-auto w-full lg:w-4/5" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x200/fbbf24/ffffff?text=Le+Hoi+Duong+hoa+Nguyen+Hue';">
+
+                    <h4 class="content-h4">🙏 Lễ hội Kỳ Yên đình Phú Nhuận</h4>
+                    <p class="mb-3">Tổ chức vào <strong>tháng 2 hoặc tháng 3 âm lịch</strong>. Cộng đồng cầu cho mưa thuận gió hoà, mùa màng bội thu.</p>
+
+                    <h4 class="content-h4">⛩️ Lễ hội Chùa Ông, Chùa Bà Thiên Hậu</h4>
+                    <p class="mb-3">Gắn với cộng đồng người Hoa, diễn ra vào <strong>rằm tháng Giêng</strong>. Người dân đến lễ bái cầu tài lộc, bình an.</p>
+                    
+                    <h4 class="content-h4">⛵ Lễ hội Nghinh Ông</h4>
+                    <p class="mb-3">Tiêu biểu ở <strong>Cần Giờ và Phước Hải</strong>, thường vào <strong>tháng 2 hoặc tháng 8 âm lịch</strong>. Ngư dân rước Cá Ông (cá voi) từ biển về, cầu cho chuyến ra khơi thuận lợi.</p>
+                    <img src="https://i.ibb.co/3mzgBMCK/nghinh-ong.jpg" 
+                         alt="Hình ảnh minh họa Lễ hội Nghinh Ông Cần Giờ" 
+                         class="placeholder-img mx-auto w-full lg:w-4/5" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x250/10b981/ffffff?text=Le+Hoi+Nghinh+Ong+Can+Gio';">
+
+                    <h4 class="content-h4">💃 Lễ hội Nghinh Cô</h4>
+                    <p class="mb-3">Diễn ra từ <strong>10 – 12 tháng 2 âm lịch</strong>. Tưởng nhớ Cô Lê Thị Hồng Thuỷ, tin rằng Cô phù hộ ngư dân khi đi biển.</p>
+
+                    <h4 class="content-h4">🚣 Lễ hội Đua thuyền</h4>
+                    <p class="mb-3">Thường tổ chức vào dịp lễ, Tết trên các sông lớn, thể hiện tinh thần đoàn kết, gắn bó cộng đồng cư dân sông nước.</p>
+                    
+                    <h4 class="content-h4">🌾 Lễ hội Yang Va (cúng Thần Lúa)</h4>
+                    <p class="mb-3">Tổ chức vào <strong>tháng 3–4 âm lịch</strong>, gắn với tục thờ thần Lúa. Cầu cho mùa màng bội thu.</p>
+                    <img src="https://i.ibb.co/Q7882bvG/le-hoi-YAng-va.jpg" 
+                         alt="Hình ảnh minh họa Lễ hội Yang Va (cúng Thần Lúa)" 
+                         class="placeholder-img mx-auto w-full lg:w-4/5" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x250/10b981/ffffff?text=Le+Hoi+Nghinh+Ong+Can+Gio';">
+
+
+                    <h4 class="content-h4">🥭 Lễ hội Lái Thiêu mùa trái chín</h4>
+                    <p class="mb-3">Diễn ra vào khoảng <strong>tháng 5–6 dương lịch</strong> (trước thuộc Bình Dương), tôn vinh nghề làm vườn và quảng bá trái cây đặc sản (như măng cụt).</p>
+                    <img src="https://i.ibb.co/0V6XyLtn/bd-31738058258151840299832-17441661004437627117430.jpg" 
+                         alt="Hình ảnh minh họa Lễ hội Lái Thiêu mùa trái chín" 
+                         class="placeholder-img mx-auto w-full lg:w-4/5" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x250/10b981/ffffff?text=Le+Hoi+Nghinh+Ong+Can+Gio';">
+                `,
+                quiz: {
+                    title: "Bài tập nhanh Chủ đề 3",
+                    questions: [
+                        {
+                            q: "Lễ hội Đường hoa Nguyễn Huệ được tổ chức vào dịp nào trong năm?",
+                            options: ["Quốc khánh 2/9", "Tết Nguyên đán", "Tết Đoan Ngọ", "Lễ Giáng Sinh"],
+                            answer: "Tết Nguyên đán"
+                        },
+                        {
+                            q: "Lễ hội Nghinh Ông gắn liền với việc thờ cúng loài vật nào?",
+                            options: ["Cá mập", "Rùa biển", "Cá Ông (Cá voi)", "Chim Hải Âu"],
+                            answer: "Cá Ông (Cá voi)"
+                        },
+                        {
+                            q: "Lễ hội Lái Thiêu mùa trái chín tôn vinh loại trái cây đặc sản nào?",
+                            options: ["Sầu riêng", "Bưởi", "Măng cụt", "Dứa"],
+                            answer: "Măng cụt"
+                        }
+                    ]
+                }
+            },
+            'ThuCongMyNghe': {
+                title: '🏺 Chủ đề 4: Sản phẩm thủ công mĩ nghệ địa phương',
+                body: `
+                    <h3 class="content-h3">Các làng nghề truyền thống</h3>
+                    <p class="mb-3">Thành phố vẫn còn lưu giữ nhiều làng nghề độc đáo: <strong>gốm sứ, đúc đồng, đan lát, se nhang, làm heo đất</strong>… Các làng nghề giúp gìn giữ tinh hoa văn hoá truyền thống và phát triển du lịch.</p>
+
+                    <h4 class="content-h4">🔥 Các làng nghề đúc lư đồng</h4>
+                    <p class="mb-3"><strong>Làng đúc lư đồng An Hội</strong> (Gò Vấp) có tuổi đời hơn 200 năm. Nghề đúc đồng <strong>Long Điền</strong> (Bà Rịa – Vũng Tàu) cũng tồn tại và phát triển mạnh mẽ.</p>
+                    <img src="https://i.ibb.co/2YMZ8RK5/duc-lu-dong.jpg" 
+                         alt="Hình ảnh minh họa Làng nghề đúc lư đồng An Hội" 
+                         class="placeholder-img mx-auto w-full lg:w-3/5" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x250/9333ea/ffffff?text=Lang+Nghe+Duc+Lu+Dong+An+Hoi';">
+
+                    <h4 class="content-h4">🧺 Các làng nghề đan lát</h4>
+                    <p class="mb-3"><strong>Làng nghề đan lát Thái Mỹ</strong> (Củ Chi) có tuổi đời hơn 100 năm. Nghề thủ công mĩ nghệ Long Điền sản xuất các sản phẩm từ <strong>cây lục bình</strong>.</p>
+
+                    <h4 class="content-h4">🕯️ Làng nghề se nhang</h4>
+                    <p class="mb-3">Hình thành tại vùng “Xóm Nhang” <strong>Dĩ An</strong> (trước thuộc Bình Dương) từ hơn 100 năm trước, cha truyền con nối.</p>
+
+                    <h4 class="content-h4">🏺 Làng nghề gốm sứ ở Bình Dương</h4>
+                    <p class="mb-3">Một trong những nghề thủ công truyền thống lâu đời, nổi tiếng từ thế kỷ XIX với các lò gốm ở <strong>Lái Thiêu, Tân Phước Khánh</strong>.</p>
+                    <img src="https://i.ibb.co/MD4pj4d2/gom-su-Lai-Thieu.jpg" 
+                         alt="Hình ảnh minh họa Gốm sứ Lái Thiêu" 
+                         class="placeholder-img mx-auto w-full lg:w-3/5" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x250/0ea5e9/ffffff?text=Gom+Su+Lai+Thieu';">
+                `,
+                quiz: {
+                    title: "Bài tập nhanh Chủ đề 4",
+                    questions: [
+                        {
+                            q: "Làng nghề đúc lư đồng An Hội hiện nay nằm ở quận/huyện nào?",
+                            options: ["Quận 5", "Quận Gò Vấp", "Huyện Củ Chi", "Thủ Đức"],
+                            answer: "Quận Gò Vấp"
+                        },
+                        {
+                            q: "Các sản phẩm thủ công mĩ nghệ Long Điền thường được làm từ loại cây nào?",
+                            options: ["Cây tre", "Cây lục bình", "Cây dừa", "Cây tràm"],
+                            answer: "Cây lục bình"
+                        },
+                        {
+                            q: "Gốm sứ truyền thống nổi tiếng của Bình Dương có ở những khu vực nào?",
+                            options: ["Thái Mỹ", "Dĩ An", "Long Điền", "Lái Thiêu, Tân Phước Khánh"],
+                            answer: "Lái Thiêu, Tân Phước Khánh"
+                        }
+                    ]
+                }
+            },
+            'NhanVatTieuBieu': {
+                title: '🏅 Chủ đề 5: Một số nhân vật tiêu biểu',
+                body: `
+                    <h3 class="content-h3">Các nhân vật tiêu biểu</h3>
+
+                    <h4 class="content-h4">⭐ Chủ tịch Tôn Đức Thắng (1888 – 1980)</h4>
+                    <ul class="list-disc list-inside ml-4 space-y-1 mb-4">
+                        <li><strong>Quê quán:</strong> Tỉnh An Giang.</li>
+                        <li><strong>Đóng góp:</strong> Người sáng lập Công hội đỏ ở Sài Gòn, lãnh đạo phong trào công nhân.</li>
+                        <li><strong>Cương vị:</strong> Chủ tịch nước Việt Nam Dân chủ Cộng hoà, Chủ tịch nước Cộng hoà Xã hội Chủ nghĩa Việt Nam.</li>
+                        <li><strong>Đặc điểm:</strong> Gắn liền với tinh thần yêu nước, cần kiệm, giản dị, hết lòng vì nhân dân.</li>
+                    </ul>
+                    <img src="https://i.ibb.co/JWmkfLMw/Tonducthang.jpg" 
+                         alt="Hình ảnh minh họa Chủ tịch Tôn Đức Thắng" 
+                         class="placeholder-img mx-auto w-full lg:w-3/5" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x200/ef4444/ffffff?text=Chu+tich+Ton+Duc+Thang';">
+
+                    <h4 class="content-h4">🎖️ Anh hùng Trần Công An (1920 – 2008)</h4>
+                    <ul class="list-disc list-inside ml-4 space-y-1 mb-4">
+                        <li><strong>Quê quán:</strong> Xã Thạnh Hội (trước thuộc Bình Dương).</li>
+                        <li><strong>Đóng góp:</strong> Chỉ huy nhiều trận đánh lớn, được mệnh danh là <strong>“Ông tổ” đặc công</strong>.</li>
+                        <li><strong>Danh hiệu:</strong> Anh hùng Lực lượng vũ trang nhân dân.</li>
+                    </ul>
+                    <img src="https://i.ibb.co/V0vbKVrm/images2335087-1-T2.jpg" 
+                         alt="Hình ảnh minh họa Anh hùng Trần Công An" 
+                         class="placeholder-img mx-auto w-full lg:w-3/5" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x200/ef4444/ffffff?text=Anh+hung+Tran+Cong+An';">
+
+                    <h4 class="content-h4">🎖️ Anh hùng Trần Văn Thượng (1918 – 1946)</h4>
+                    <ul class="list-disc list-inside ml-4 space-y-1 mb-4">
+                        <li><strong>Quê quán:</strong> Xã Long Phước, thành phố Bà Rịa.</li>
+                        <li><strong>Đóng góp:</strong> Hoạt động du kích chống Pháp, anh dũng hi sinh năm 1946.</li>
+                        <li><strong>Danh hiệu:</strong> Anh hùng Lực lượng vũ trang nhân dân (truy tặng năm 2001).</li>
+                    </ul>
+                    <img src="https://i.ibb.co/Ps88Q7K8/tran-van-thuong.jpg" 
+                         alt="Hình ảnh minh họa Anh hùng Trần Văn Thượng" 
+                         class="placeholder-img mx-auto w-full lg:w-3/5" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x200/ef4444/ffffff?text=Anh+hung+Tran+Van+Thuong';">
+                `,
+                quiz: {
+                    title: "Bài tập nhanh Chủ đề 5",
+                    questions: [
+                        {
+                            q: "Chủ tịch Tôn Đức Thắng quê ở tỉnh nào?",
+                            options: ["Đồng Tháp", "An Giang", "Kiên Giang", "Cà Mau"],
+                            answer: "An Giang"
+                        },
+                        {
+                            q: "Anh hùng nào được mệnh danh là “Ông tổ” đặc công?",
+                            options: ["Trần Văn Ơn", "Trần Công An", "Võ Thị Sáu", "Trần Văn Thượng"],
+                            answer: "Trần Công An"
+                        },
+                        {
+                            q: "Anh hùng Trần Văn Thượng đã hy sinh trong năm nào?",
+                            options: ["1945", "1946", "1954", "1975"],
+                            answer: "1946"
+                        }
+                    ]
+                }
+            },
+            'AmThucDacTrung': {
+                title: '🍽️ Chủ đề 6: Ẩm thực đặc trưng',
+                body: `
+                    <h3 class="content-h3">Ẩm thực đặc trưng</h3>
+                    <p class="mb-3">Ẩm thực thành phố là sự hoà quyện tinh hoa của nhiều vùng miền, vừa dân dã vừa hiện đại: <strong>cơm tấm, hủ tiếu, bánh mì, chè, kem</strong>, cùng với đặc sản địa phương như <strong>măng cụt Lái Thiêu, bánh bèo bì, bánh hỏi An Nhứt, bánh canh Long Hương, hải sản tươi sống</strong>…</p>
+                    
+                    <h4 class="content-h4">🍧 Các món chè</h4>
+                    <p class="mb-3">Thành phố có nhiều món chè nổi tiếng từ các vùng miền khác nhau, ngoài ra còn du nhập các món chè từ nước ngoài như <strong>chè của người Hoa, chè Thái, chè Cam-pu-chia, chè Đài Loan</strong>.</p>
+                    <img src="https://i.ibb.co/rKhNkVm3/1e82fe20bbf78f4255fdb6a192b8bf35.jpg" 
+                         alt="Hình ảnh minh họa Các món chè" 
+                         class="placeholder-img mx-auto w-full lg:w-3/5" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x250/22c55e/ffffff?text=Cac+mon+che';">
+
+                    <h4 class="content-h4">🍤 Bánh khọt</h4>
+                    <p class="mb-3">Tại <strong>Vũng Tàu</strong>, chính nguồn hải sản tươi sống và phong phú từ biển đã góp phần làm bánh khọt trở nên nổi tiếng và trở thành một nét văn hoá ẩm thực đặc trưng ở nơi này.</p>
+                    <img src="https://i.ibb.co/21gxXXLC/8afa646a187bdc9ab0c5110f575a3919.jpg" 
+                         alt="Hình ảnh minh họa Bánh khọt Vũng Tàu" 
+                         class="placeholder-img mx-auto w-full lg:w-3/5" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x250/22c55e/ffffff?text=Banh+Khot+Vung+Tau';">
+
+                    <h4 class="content-h4">🥭 Gỏi gà măng cụt</h4>
+                    <p class="mb-3">Món gỏi gà măng cụt là một trong những đặc sản nổi tiếng gắn liền với vùng đất <strong>Bình Dương</strong>, đặc biệt là ở khu vực <strong>Lái Thiêu</strong>. Đây là món ăn vừa mang tính dân dã, vừa thể hiện sự sáng tạo tinh tế trong ẩm thực miền Nam.</p>
+                    <img src="https://i.ibb.co/d43hRBB1/goi-ga-mang-cut-2673-jpg.webp" 
+                         alt="Hình ảnh minh họa Gỏi gà măng cụt Lái Thiêu" 
+                         class="placeholder-img mx-auto w-full lg:w-4/5" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x250/f59e0b/ffffff?text=Goi+Ga+Mang+Cut+Lai+Thieu';">
+                `,
+                quiz: {
+                    title: "Bài tập nhanh Chủ đề 6",
+                    questions: [
+                        {
+                            q: "Món ăn nào nổi tiếng ở Vũng Tàu nhờ có nguồn hải sản tươi sống?",
+                            options: ["Cơm tấm", "Hủ tiếu", "Bánh khọt", "Gỏi gà măng cụt"],
+                            answer: "Bánh khọt"
+                        },
+                        {
+                            q: "Món gỏi gà măng cụt là đặc sản nổi tiếng của vùng nào?",
+                            options: ["Lái Thiêu (Bình Dương)", "Cần Giờ (TP.HCM)", "Phước Hải (Vũng Tàu)", "Thủ Dầu Một"],
+                            answer: "Lái Thiêu (Bình Dương)"
+                        },
+                        {
+                            q: "Loại hình ẩm thực nào ở TP.HCM chịu ảnh hưởng từ nhiều quốc gia và vùng miền khác nhau?",
+                            options: ["Chè", "Bánh mì", "Bánh bèo bì", "Bánh canh Long Hương"],
+                            answer: "Chè"
+                        }
+                    ]
+                }
+            }
+        };
+
+        const topicList = document.getElementById('topic-list');
+        const contentTitle = document.getElementById('content-title');
+        const contentBody = document.getElementById('content-body');
+        let activeTopic = null;
+
+        /**
+         * Hàm tạo và hiển thị bài trắc nghiệm.
+         * @param {object} quizData - Dữ liệu trắc nghiệm của chủ đề.
+         * @param {string} topicKey - Key của chủ đề hiện tại (ĐÃ THÊM)
+         */
+        function renderQuiz(quizData, topicKey) {
+            let quizHTML = `
+                <div id="quiz-container" class="quiz-container">
+                    <h3 class="text-xl font-bold text-orange-700 mb-4 border-b-2 pb-2 border-orange-300">
+                        🎯 ${quizData.title}
+                    </h3>
+                    <form id="quiz-form">
+            `;
+
+            quizData.questions.forEach((qItem, qIndex) => {
+                // Tạo ID duy nhất cho mỗi nhóm câu hỏi
+                const qName = `q${qIndex}`;
+                quizHTML += `<div class="mb-6 p-4 border border-orange-200 rounded-lg bg-white shadow-sm">`;
+                quizHTML += `<p class="quiz-question">${qIndex + 1}. ${qItem.q}</p>`;
+
+                // Tạo các lựa chọn
+                qItem.options.forEach((option, oIndex) => {
+                    const optionId = `${qName}-${oIndex}`;
+                    quizHTML += `
+                        <label for="${optionId}" class="quiz-option text-gray-700">
+                            <input type="radio" id="${optionId}" name="${qName}" value="${option}" class="mr-2 text-orange-500">
+                            ${option}
+                        </label>
+                    `;
+                });
+                quizHTML += `</div>`;
+            });
+
+            // Nút kiểm tra và khu vực phản hồi
+            // ĐÃ SỬA: Thay thế activeTopic.id... bằng topicKey
+            quizHTML += `
+                    </form>
+                    <div class="flex flex-col sm:flex-row justify-between items-center mt-6 pt-4 border-t border-orange-300">
+                        <button onclick="checkQuiz('${topicKey}')" class="bg-orange-500 text-white font-bold py-2 px-6 rounded-full shadow-lg hover:bg-orange-600 transition duration-150 transform hover:scale-105 w-full sm:w-auto">
+                            Kiểm tra kết quả
+                        </button>
+                        <div id="quiz-feedback" class="mt-4 sm:mt-0 text-xl font-bold text-green-700 p-3 rounded-lg border-2 border-green-300 hidden bg-green-50 w-full sm:w-auto text-center">
+                            <!-- Kết quả sẽ hiển thị ở đây -->
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            contentBody.innerHTML += quizHTML;
+        }
+
+        /**
+         * Hàm kiểm tra kết quả bài trắc nghiệm.
+         * @param {string} topicKey - Key của chủ đề hiện tại.
+         */
+        function checkQuiz(topicKey) {
+            const quizData = contentData[topicKey].quiz;
+            const form = document.getElementById('quiz-form');
+            const feedbackDiv = document.getElementById('quiz-feedback');
+            let correctCount = 0;
+            const totalQuestions = quizData.questions.length;
+            
+            // Xóa trạng thái phản hồi cũ
+            const questionDivs = form.querySelectorAll('div[class*="mb-6"]');
+            questionDivs.forEach(div => {
+                div.classList.remove('feedback-correct', 'feedback-incorrect');
+            });
+
+            quizData.questions.forEach((qItem, qIndex) => {
+                const qName = `q${qIndex}`;
+                const selectedOption = form.elements[qName]?.value; // Sử dụng optional chaining để an toàn hơn
+                const questionDiv = questionDivs[qIndex];
+                
+                // Gỡ bỏ các lựa chọn sai trước đó
+                const options = questionDiv.querySelectorAll('.quiz-option');
+                options.forEach(opt => {
+                    opt.style.backgroundColor = '';
+                    opt.style.color = 'inherit';
+                    opt.style.fontWeight = 'normal';
+                });
+                
+                if (selectedOption === qItem.answer) {
+                    correctCount++;
+                    questionDiv.classList.add('feedback-correct');
+                } else {
+                    questionDiv.classList.add('feedback-incorrect');
+                    
+                    // Highlight câu trả lời đúng
+                    options.forEach(opt => {
+                        if (opt.textContent.trim() === qItem.answer) {
+                            opt.style.backgroundColor = '#6ee7b7'; // green-300
+                            opt.style.fontWeight = 'bold';
+                        }
+                    });
+                }
+            });
+
+            // Hiển thị kết quả chung
+            feedbackDiv.classList.remove('hidden');
+            feedbackDiv.classList.remove('bg-green-50', 'border-green-300', 'text-green-700', 'bg-red-50', 'border-red-300', 'text-red-700');
+
+            let message = ``;
+            if (correctCount === totalQuestions) {
+                message = `🎉 Chúc mừng! Em đã đúng ${correctCount}/${totalQuestions} câu!`;
+                feedbackDiv.classList.add('bg-green-50', 'border-green-300', 'text-green-700');
+            } else if (correctCount >= Math.floor(totalQuestions / 2)) {
+                message = `🌟 Tốt lắm! Em đã đúng ${correctCount}/${totalQuestions} câu. Cố gắng thêm chút nữa nhé!`;
+                feedbackDiv.classList.add('bg-green-50', 'border-green-300', 'text-green-700');
+            } else {
+                message = `😢 Em chỉ đúng ${correctCount}/${totalQuestions} câu. Đừng nản, em hãy đọc lại bài và thử lại nhé!`;
+                feedbackDiv.classList.add('bg-red-50', 'border-red-300', 'text-red-700');
+            }
+
+            feedbackDiv.textContent = message;
+
+            // Cuộn lên để thấy kết quả
+            feedbackDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+
+        // Hàm hiển thị nội dung cho một chủ đề (Đã được cập nhật)
+        function displayContent(topicKey) {
+            const data = contentData[topicKey];
+
+            if (data) {
+                // 1. Cập nhật tiêu đề và nội dung
+                contentTitle.innerHTML = data.title;
+                contentBody.innerHTML = data.body;
+                
+                // 2. Thêm bài Quiz vào cuối nội dung
+                if (data.quiz) {
+                    // ĐÃ SỬA: Truyền topicKey vào renderQuiz
+                    renderQuiz(data.quiz, topicKey); 
+                }
+
+                // 3. Cập nhật trạng thái nút
+                if (activeTopic) {
+                    activeTopic.classList.remove('active');
+                    activeTopic.classList.remove('bg-orange-500', 'text-white', 'border-b-4');
+                    activeTopic.classList.add('bg-white', 'text-orange-600');
+                }
+
+                const newActiveTopic = document.getElementById(`btn-${topicKey}`);
+                if (newActiveTopic) {
+                    newActiveTopic.classList.add('active');
+                    newActiveTopic.classList.add('bg-orange-500', 'text-white', 'border-b-4');
+                    newActiveTopic.classList.remove('bg-white', 'text-orange-600');
+                    activeTopic = newActiveTopic;
+                    
+                    // Cuộn lên đầu khối nội dung (quan trọng cho trải nghiệm trên di động)
+                    document.getElementById('content-title').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        }
+
+        // Hàm tạo các nút chủ đề và gắn sự kiện
+        function createTopicButtons() {
+            // Đảm bảo thứ tự các chủ đề theo key
+            const orderedKeys = [
+                'ThienNhienVaConNguoi', 
+                'DiTichLichSuVanHoa', 
+                'LeHoiTieuBieu', 
+                'ThuCongMyNghe', 
+                'NhanVatTieuBieu', 
+                'AmThucDacTrung'
+            ];
+            
+            orderedKeys.forEach(key => {
+                const topic = contentData[key];
+                const button = document.createElement('button');
+                
+                // Thiết lập class Tailwind cho giao diện tươi sáng, dễ nhấp
+                button.className = 'topic-button flex-1 text-center lg:text-left py-3 px-4 rounded-xl font-semibold bg-white text-orange-600 border border-orange-300 hover:bg-orange-100 shadow-md';
+                button.id = `btn-${key}`;
+                
+                // Cắt từ "Chủ đề X: " để lấy text cho nút
+                const match = topic.title.match(/(\d+):\s*(.*)/);
+                const buttonText = match ? `Chủ đề ${match[1]}: ${match[2].trim()}` : topic.title; 
+                button.textContent = buttonText;
+                
+                // Gắn sự kiện click
+                button.addEventListener('click', () => displayContent(key));
+
+                topicList.appendChild(button);
+            });
+        }
+
+        // Khởi tạo ứng dụng khi tải trang
+        window.onload = function() {
+            createTopicButtons();
+        }
+    </script>
+</body>
+</html>
